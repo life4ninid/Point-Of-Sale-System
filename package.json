@@ -1,0 +1,28 @@
+{
+  "name": "point-of-sale-system",
+  "version": "1.0.0",
+  "description": "Local print server for thermal printer integration with web POS",
+  "main": "print-server.js",
+  "scripts": {
+    "start": "node print-server.js",
+    "dev": "nodemon print-server.js"
+  },
+  "keywords": [
+    "thermal-printer",
+    "escpos",
+    "pos",
+    "receipt"
+  ],
+  "author": "Nydia Havina",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2",
+    "escpos": "^3.0.0-alpha.6",
+    "escpos-usb": "^3.0.0-alpha.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

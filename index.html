@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Dashboard Kasir</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2 class="logo">💰 Kasir</h2>
+    <nav>
+      <a class="nav-item active" data-page="kasir">
+        <span>🏪</span>
+        <span>Kasir</span>
+      </a>
+      <a class="nav-item" data-page="produk">
+        <span>📦</span>
+        <span>Produk</span>
+      </a>
+      <a class="nav-item" data-page="riwayat">
+        <span>📋</span>
+        <span>Riwayat</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- Header -->
+    <header class="topbar">
+      <span id="pageTitle">Transaksi Baru</span>
+      <div class="topbar-right">
+        <span class="date" id="dateDisplay">--/--/----</span>
+        <span class="time" id="time">--:--</span>
+      </div>
+    </header>
+
+    <!-- PAGE: KASIR -->
+    <div class="page-content" id="pageKasir">
+      <div class="content">
+
+        <!-- Produk -->
+        <section class="products">
+          <h3 class="section-title-left">Daftar Produk</h3>
+          <input type="text" id="searchProduct" class="search-input search-full" placeholder="🔍 Cari produk..." />
+          <div class="product-grid" id="productGrid"></div>
+        </section>
+
+        <!-- Keranjang -->
+        <section class="cart">
+          <h3>Keranjang Belanja</h3>
+          <div class="cart-content">
+            <div id="cartList" class="cart-list"></div>
+            <div class="cart-empty" id="cartEmpty">
+              <p>🛒 Keranjang masih kosong</p>
+              <small>Pilih produk untuk memulai transaksi</small>
+            </div>
+          </div>
+          
+          <div class="cart-summary">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="subtotal">Rp 0</span>
+            </div>
+            <div class="summary-row total-row">
+              <span>Total</span>
+              <span id="cartTotal">Rp 0</span>
+            </div>
+          </div>
+          
+          <div class="cart-actions">
+            <button class="btn-clear" id="clearCart" disabled>🗑️ Hapus Semua</button>
+            <button class="btn-primary" id="payButton" disabled>💳 Bayar</button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- PAGE: PRODUK -->
+    <div class="page-content" id="pageProduk" style="display: none;">
+      <div class="content-single">
+        <section class="management-section">
+          
+          <div class="filter-bar">
+            <input type="text" id="searchProductManage" class="search-input" placeholder="🔍 Cari produk..." />
+            <select id="categoryFilter" class="filter-select">
+              <option value="">Semua Kategori</option>
+              <option value="Keripik">Keripik</option>
+              <option value="Biskuit">Biskuit</option>
+              <option value="Permen & Coklat">Permen & Coklat</option>
+              <option value="Minuman">Minuman</option>
+              <option value="Mie Instan">Mie Instan</option>
+              <option value="Snack Lokal">Snack Lokal</option>
+            </select>
+            <select id="stockFilter" class="filter-select">
+              <option value="">Semua Stok</option>
+              <option value="low">Stok Menipis (<10)</option>
+              <option value="out">Stok Habis</option>
+            </select>
+            <button class="btn-primary" id="addProductBtn">➕ Tambah Produk</button>
+          </div>
+
+          <div class="table-container">
+            <table class="data-table" id="productTable">
+              <thead>
+                <tr>
+                  <th>Nama Produk</th>
+                  <th>Kategori</th>
+                  <th>Harga</th>
+                  <th>Stok</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="productTableBody">
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- PAGE: RIWAYAT -->
+    <div class="page-content" id="pageRiwayat" style="display: none;">
+      <div class="content-single">
+        <section class="management-section">
+          
+          <div class="header-stats-left">
+            <div class="stat-card-big">
+              <span class="stat-label" id="statsDateLabel">Transaksi Hari Ini</span>
+              <span class="stat-value" id="todayCount">0</span>
+            </div>
+            <div class="stat-card-big">
+              <span class="stat-label">Total Penjualan</span>
+              <span class="stat-value" id="todayTotal">Rp 0</span>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <input type="date" id="dateFilter" class="filter-select-wide" />
+            <select id="paymentFilter" class="filter-select-wide">
+              <option value="">Semua Metode</option>
+              <option value="cash">Tunai</option>
+              <option value="qris">QRIS</option>
+            </select>
+            <button class="btn-small" id="clearFilters">Reset Filter</button>
+            <button class="btn-danger-small" id="clearAllData">🗑️ Hapus Semua Data</button>
+          </div>
+
+          <div class="table-container">
+            <table class="data-table" id="historyTable">
+              <thead>
+                <tr>
+                  <th>No. Transaksi</th>
+                  <th>Tanggal & Waktu</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Metode</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+              </tbody>
+            </table>
+            <div class="empty-state" id="emptyHistory" style="display: none;">
+              <p>📋 Belum ada transaksi</p>
+              <small>Transaksi akan muncul di sini setelah pembayaran</small>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ================= PAYMENT MODAL ================= -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="payment-box">
+    <div class="modal-header">
+      <h3>💳 Pembayaran</h3>
+      <button class="close-btn" id="closeModal">✕</button>
+    </div>
+
+    <div class="payment-info">
+      <div class="info-row">
+        <span>Total Belanja</span>
+        <span class="total-amount" id="modalTotal">Rp 0</span>
+      </div>
+    </div>
+
+    <div class="payment-methods">
+      <button class="pay-method" data-method="cash">
+        <span class="method-icon">💵</span>
+        <span>Tunai</span>
+      </button>
+      <button class="pay-method" data-method="qris">
+        <span class="method-icon">📱</span>
+        <span>QRIS</span>
+      </button>
+    </div>
+
+    <!-- Tunai -->
+    <div class="payment-section" id="cashSection">
+      <label>Uang Diterima</label>
+      <input type="number" id="cashInput" placeholder="Masukkan nominal" inputmode="numeric" />
+      <div class="quick-cash">
+        <button class="quick-btn" data-amount="50000">50K</button>
+        <button class="quick-btn" data-amount="100000">100K</button>
+        <button class="quick-btn" data-amount="exact">Pas</button>
+      </div>
+      <div class="change" id="changeText"></div>
+    </div>
+
+    <!-- Non Tunai -->
+    <div class="payment-section" id="nonCashSection">
+      <div class="non-cash-info">
+        <p>✅ Silakan lakukan pembayaran via <strong id="nonCashLabel"></strong></p>
+        <small>Pastikan pembayaran sudah diterima sebelum menyelesaikan transaksi</small>
+      </div>
+    </div>
+
+    <div class="payment-actions">
+      <button class="btn-secondary" id="cancelPay">Batal</button>
+      <button class="btn-primary" id="confirmPay" disabled>Proses Pembayaran</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PRINT AREA (Hidden) ================= -->
+<div id="receiptPrint" style="display: none;"></div>
+
+<!-- ================= PRODUCT MODAL ================= -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="productModalTitle">Tambah Produk</h3>
+      <button class="close-btn" id="closeProductModal">✕</button>
+    </div>
+
+    <form id="productForm" class="form-container">
+      <input type="hidden" id="productId" />
+      
+      <div class="form-group">
+        <label>Nama Produk *</label>
+        <input type="text" id="productName" required placeholder="Contoh: Kopi Hitam" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Kategori *</label>
+          <select id="productCategory" required>
+            <option value="">Pilih Kategori</option>
+            <option value="Keripik">Keripik</option>
+            <option value="Biskuit">Biskuit</option>
+            <option value="Permen & Coklat">Permen & Coklat</option>
+            <option value="Minuman">Minuman</option>
+            <option value="Mie Instan">Mie Instan</option>
+            <option value="Snack Lokal">Snack Lokal</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Harga *</label>
+          <input type="number" id="productPrice" required placeholder="10000" min="0" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Stok *</label>
+        <input type="number" id="productStock" required placeholder="50" min="0" />
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" id="cancelProductForm">Batal</button>
+        <button type="submit" class="btn-primary">💾 Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= TRANSACTION DETAIL MODAL ================= -->
+<div class="modal-overlay" id="transactionModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Detail Transaksi</h3>
+      <button class="close-btn" id="closeTransactionModal">✕</button>
+    </div>
+
+    <div id="transactionDetail" class="transaction-detail"></div>
+
+    <div class="form-actions">
+      <button class="btn-secondary" id="closeTransactionBtn">Tutup</button>
+      <button class="btn-primary" id="reprintBtn">🖨️ Cetak Ulang</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
